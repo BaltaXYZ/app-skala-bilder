@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bildskalare 780 x 520</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Statisk bildskalare</p>
+          <h1 id="app-title">Skapa tre PNG-bilder i rätt format</h1>
+        </div>
+        <button class="secondary-button" id="download-all" type="button" disabled>
+          Ladda ner alla
+        </button>
+      </section>
+
+      <section class="upload-panel" aria-label="Ladda upp bild">
+        <label class="drop-zone" id="drop-zone" for="file-input">
+          <span class="drop-icon" aria-hidden="true">+</span>
+          <span class="drop-title">Släpp en bild här</span>
+          <span class="drop-text">eller välj en fil från datorn</span>
+          <input id="file-input" type="file" accept="image/*">
+        </label>
+        <div class="progress-wrap" aria-label="Bearbetningsförlopp">
+          <progress id="progress" value="0" max="100"></progress>
+          <span id="progress-label">0%</span>
+        </div>
+        <p class="status" id="status" role="status">Ingen bild vald.</p>
+      </section>
+
+      <section class="results" id="results" aria-label="Skapade bilder" hidden>
+        <article class="result-card" data-testid="result-full">
+          <div class="preview-frame preview-frame-full">
+            <img id="preview-full" alt="Förhandsvisning av hela bilden">
+          </div>
+          <div class="result-meta">
+            <div>
+              <h2>Hel bild</h2>
+              <p data-testid="dimensions-full">780 x 520 px</p>
+            </div>
+            <label>
+              <span>Filnamn</span>
+              <input id="name-full" type="text" value="AgriFood_Fokus20261" autocomplete="off">
+            </label>
+            <button type="button" data-download="full" disabled>Ladda ner</button>
+          </div>
+        </article>
+
+        <article class="result-card" data-testid="result-top">
+          <div class="preview-frame preview-frame-top">
+            <img id="preview-top" alt="Förhandsvisning av överdelen">
+          </div>
+          <div class="result-meta">
+            <div>
+              <h2>Överdel</h2>
+              <p data-testid="dimensions-top">780 x 390 px</p>
+            </div>
+            <label>
+              <span>Filnamn</span>
+              <input id="name-top" type="text" value="AgriFood_Fokus20261_1" autocomplete="off">
+            </label>
+            <button type="button" data-download="top" disabled>Ladda ner</button>
+          </div>
+        </article>
+
+        <article class="result-card" data-testid="result-bottom">
+          <div class="preview-frame preview-frame-bottom">
+            <img id="preview-bottom" alt="Förhandsvisning av nederdelen">
+          </div>
+          <div class="result-meta">
+            <div>
+              <h2>Nederdel</h2>
+              <p data-testid="dimensions-bottom">780 x 130 px</p>
+            </div>
+            <label>
+              <span>Filnamn</span>
+              <input id="name-bottom" type="text" value="AgriFood_Fokus20261_2" autocomplete="off">
+            </label>
+            <div class="opacity-control">
+              <label for="opacity-range">
+                <span>Vitt lager</span>
+                <strong id="opacity-value">10%</strong>
+              </label>
+              <input id="opacity-range" type="range" min="0" max="100" value="10" step="1">
+              <button id="apply-opacity" type="button" disabled>Ändra transparens</button>
+            </div>
+            <button type="button" data-download="bottom" disabled>Ladda ner</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
